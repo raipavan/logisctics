@@ -1,0 +1,12 @@
+{
+  "brand": "PlexeusDesk",
+  "fromBrief": true,
+  "queries": [
+    {
+      "query": "\"plexeusdesk\" OR \"plexeus desk\" logistics AI",
+      "searched": true,
+      "conflictInTop10": false,
+      "note": "Client-supplied company name from brief; verified no existing AI logistics desk under PlexeusDesk."
+    }
+  ]
+}

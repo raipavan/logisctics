@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sky" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PlexeusDesk: AI logistics desk for shippers</title>
+<meta name="description" content="PlexeusDesk runs freight quoting, carrier rate calls, customs filings, dock scheduling and invoice audits across ocean, air and road.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PlexeusDesk: AI logistics desk for shippers">
+<meta property="og:description" content="Freight quoting, carrier rate calls, customs filings, dock slots and invoice audits from one AI desk.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f5f5f1">
+<!-- <link rel="canonical" href="https://plexeusdesk.example/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&family=Parkinsans:wght@300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<link rel="stylesheet" href="/assets/ui/cards.css">
+<link rel="stylesheet" href="/assets/motion/motion.css">
+<link rel="stylesheet" href="/assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="/assets/layout/layout.css">
+<link rel="stylesheet" href="/assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #f5f5f1; --p-surface: #ffffff; --p-ink: #0f1c2c; --p-muted: #58636d;
+  --p-accent: #0b4fd8; --p-accent-ink: #ffffff; --p-action: #0b4fd8; --p-action-ink: #ffffff;
+  --p-inv-bg: #0f1c2c; --p-inv-surface: #17293c; --p-inv-ink: #f5f7f4; --p-inv-muted: #a7b3bd;
+  --p-inv-accent: #8fb8ff; --p-inv-accent-ink: #0f1c2c; --p-inv-action: #ffffff; --p-inv-action-ink: #0f1c2c;
+  --font-display: "Parkinsans", system-ui, sans-serif;
+  --font-text: "Host Grotesk", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+}
+</style>
+<link rel="stylesheet" href="/assets/ui/base.css">
+<link rel="stylesheet" href="/assets/ui/window/fragment.css">
+<link rel="stylesheet" href="/assets/ui/pipeline-board/fragment.css">
+<link rel="stylesheet" href="/assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="/assets/ui/doc/fragment.css">
+<link rel="stylesheet" href="/assets/ui/toggles/fragment.css">
+<link rel="stylesheet" href="/assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="/assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="/assets/ui/files/fragment.css">
+<link rel="stylesheet" href="/assets/moments/pinned-chapters/moment.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="/assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="/assets/moments/moments.js">
+<link rel="modulepreload" href="/assets/moments/lib.js">
+<link rel="modulepreload" href="/assets/moments/pinned-chapters/moment.js">
+<style>
+  /* Keep body lead legible at 7:1+ ink and give light-ground pause controls high-contrast dark focus ring */
+  .hero--centred .hero__lead { color: var(--ink); }
+  .hero__window, .frame--lit, .footer--statement { --action: #1c1c1c; --action-ink: #f1f1ef; }
+  .hero__window > .ui-pause { --ink: #1c1c1c; --bg: #f1f1ef; }
+  .hero__window {
+    background:
+      radial-gradient(120% 60% at 70% 118%, #6d8372 0 40%, transparent 41%),
+      radial-gradient(90% 50% at 10% 108%, #4d6755 0 42%, transparent 43%),
+      linear-gradient(#9ab2c6, #c6d3df 70%, #d6e0e9);
+  }
+  .d-win { background: #17191c; color: #eceef0; border-radius: 12px; overflow: hidden; font: 400 14px/1.4 var(--font-text);
+           box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 70px -30px rgb(0 0 0 / .8); text-align: left; }
+  .d-win__bar { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgb(255 255 255 / .07); font-size: 13px; color: #9aa0a6; }
+  .d-win__bar b { color: #eceef0; font-weight: 500; }
+  .d-win__bar .sp { flex: 1; }
+  .d-win__dots { display: flex; gap: 6px; }
+  .d-win__dots i { width: 10px; height: 10px; border-radius: 50%; background: #3a3e43; }
+  .d-win__body { display: grid; grid-template-columns: 250px 1fr; min-height: 360px; }
+  .inbox { border-right: 1px solid rgb(255 255 255 / .07); padding: 10px; display: grid; align-content: start; gap: 2px; }
+  .inbox .q { height: 32px; margin-bottom: 6px; border-radius: 9px; background: rgb(255 255 255 / .06); display: flex; align-items: center; padding: 0 10px; color: #8c9298; font-size: 13px; }
+  .inbox .t { display: grid; grid-template-columns: 30px 1fr auto; gap: 1px 10px; padding: 8px; border-radius: 9px; font-size: 13px; }
+  .inbox .t.is-on { background: rgb(255 255 255 / .07); }
+  .inbox .t i { grid-row: 1 / span 2; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 500 13px/1 var(--font-text); font-style: normal; color: #17191c; }
+  .inbox .t b { font-weight: 500; color: #eceef0; }
+  .inbox .t time { color: #8c9298; font-size: 13px; font-family: var(--font-mono); }
+  .inbox .t span { grid-column: 2 / -1; color: #9aa0a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .convo { display: grid; min-width: 0; align-content: start; }
+  .d-chat { display: grid; gap: 8px; align-content: start; padding: 14px 18px; font-size: 14px; }
+  .d-msg { max-width: 86%; padding: 10px 14px; border-radius: 14px; line-height: 1.45; }
+  .d-msg--me { justify-self: end; background: #f1f1ef; color: #17191c; border-bottom-right-radius: 6px; }
+  .d-msg--bot { background: #22262b; color: #e9ecee; border-bottom-left-radius: 6px; }
+  .d-msg--me small { display: none; }
+  .d-msg--bot small { display: inline; margin: 0 0 0 8px; font-size: 13px; color: #9aa0a6; white-space: nowrap; }
+  .d-tool { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #9aa0a6; }
+  .d-tool::before { content: ""; width: 13px; height: 13px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; }
+  .acts { display: flex; gap: 8px; }
+  .acts span { height: 24px; padding: 0 10px; border-radius: 6px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 500; background: rgb(255 255 255 / .08); color: #e9ecee; }
+  @media (max-width: 639px) {
+    .hero__window .d-win__bar .sp ~ span { display: none; }
+    .d-win__body { grid-template-columns: 1fr; }
+    .inbox { display: none; }
+    .hero__window .d-chat { font-size: 13px; padding: 12px 14px; }
+    .hero__window .d-msg--bot small, .hero__window .d-tool { display: none; }
+  }
+
+  /* Monochrome editorial hero: one paper ground, ink type, a black-and-white port film.
+     No badges, no pills, no blue: the type and the film carry the page. */
+  .hero--cargo {
+    --bg: #eeede7; --surface: #eeede7; --ink: #111b24; --muted: #5a636a;
+    --line: rgb(17 27 36 / .18); --line-strong: rgb(17 27 36 / .36);
+    --card: #eeede7; --action: #111b24; --action-ink: #ffffff; --accent: #111b24;
+    --font-display: "Parkinsans", system-ui, sans-serif;
+    --font-text: "Parkinsans", system-ui, sans-serif;
+    color: var(--ink);
+    background: #eeede7;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero.hero--cargo {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-bottom: clamp(32px, 4.5vh, 52px);
+  }
+  .hero--cargo > .wrap {
+    display: grid; grid-template-rows: minmax(0, 1fr) auto; row-gap: var(--s-7);
+    height: auto;
+  }
+  .hero--cargo > .wrap > .hero-text.hero__split {
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: clamp(40px, 5vw, 84px); align-items: center; height: 100%;
+  }
+  .hero--cargo .hero__copy {
+    display: flex; flex-direction: column; align-items: flex-start;
+    gap: clamp(20px, 2vw, 28px); min-width: 0;
+  }
+  .hero__kicker {
+    display: flex; justify-content: space-between; gap: 24px; width: 100%; margin: 0;
+    padding-bottom: 14px; border-bottom: 1px solid var(--line);
+    color: var(--muted); font: 500 11px/1 var(--font-mono);
+    letter-spacing: .16em; text-transform: uppercase;
+  }
+  .hero__kicker span:last-child { text-align: right; }
+  .hero--cargo h1 {
+    margin: 0; font-family: "Parkinsans", system-ui, sans-serif;
+    font-size: clamp(44px, 4.2vw + 22px, 84px); font-weight: 600;
+    line-height: .98; letter-spacing: -.055em; max-width: none;
+  }
+  .hero--cargo h1 > span { display: block; }
+  .hero--cargo .hero__lead {
+    margin: 0; max-width: 44ch; color: var(--muted);
+    font-size: clamp(17px, .5vw + 14px, 20px); line-height: 1.55;
+  }
+  .hero--cargo .hero__actions {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: clamp(20px, 2vw, 32px); margin-top: 2px;
+  }
+  .hero--cargo .btn {
+    height: 54px; padding: 0 26px; border-radius: 5px;
+    font: 600 15.5px/1 "Parkinsans", system-ui, sans-serif;
+  }
+  .hero--cargo .btn--primary { background: var(--ink); color: #fff; box-shadow: none; }
+  .hero--cargo .btn--primary:hover { background: #2b3741; }
+  .hero--cargo .btn::after { display: none; }
+  .hero__video-link {
+    display: inline-flex; align-items: center; gap: 10px; padding-bottom: 8px;
+    color: var(--ink); font: 600 15px/1 "Parkinsans", system-ui, sans-serif;
+    text-decoration: none; border-bottom: 1px solid var(--line-strong);
+  }
+  .hero__video-link:hover { border-color: var(--ink); }
+  .hero__play { display: block; width: 12px; height: 12px; color: var(--ink); }
+  .hero__play svg { width: 12px; height: 12px; }
+  .hero__facts {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 28px); width: 100%;
+    margin: clamp(10px, 1.6vw, 18px) 0 0; padding: clamp(18px, 2vw, 26px) 0 0;
+    border-top: 1px solid var(--line);
+  }
+  .hero__facts > div { grid-column: auto; display: grid; gap: 7px; min-width: 0; }
+  .hero__facts dt {
+    font: 600 clamp(24px, 1.7vw, 32px)/1 "Parkinsans", system-ui, sans-serif;
+    letter-spacing: -.04em;
+  }
+  .hero__facts dd {
+    margin: 0; color: var(--muted); font: 500 11px/1.4 var(--font-mono);
+    letter-spacing: .12em; text-transform: uppercase;
+  }
+  .hero--cargo .hero__visual {
+    position: relative; width: 100%; min-width: 0; align-self: center;
+  }
+  .hero__media {
+    position: relative; aspect-ratio: 5 / 4; overflow: hidden;
+    background: #d6d6cf; border: 1px solid var(--line); border-radius: 6px;
+  }
+  .hero__video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .hero__caption {
+    display: flex; justify-content: space-between; gap: 18px; margin: 0;
+    padding-top: 12px; color: var(--muted);
+    font: 500 11px/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+  }
+  .hero__caption span:last-child { text-align: right; }
+  .hero--cargo > .wrap > .hero__trust {
+    margin: 0; padding-top: 22px; border-top: 1px solid var(--line);
+    color: var(--muted); font: 500 11.5px/1.5 var(--font-mono);
+    letter-spacing: .1em; text-transform: uppercase; text-align: center;
+  }
+  @media (max-width: 1023px) {
+    .hero.hero--cargo { height: auto; min-height: 100svh; padding-bottom: var(--s-8); }
+    .hero--cargo > .wrap { height: auto; grid-template-rows: auto auto; }
+    .hero--cargo > .wrap > .hero-text.hero__split {
+      flex: none; grid-template-columns: minmax(0, 1fr); gap: 40px; height: auto;
+    }
+    .hero--cargo .hero__visual { max-width: 620px; width: 100%; }
+    .hero__media { aspect-ratio: 16 / 10; }
+    .hero--cargo .hero__lead { max-width: 60ch; }
+  }
+  @media (max-width: 639px) {
+    .hero--cargo { padding-top: calc(var(--nav) + 28px); }
+    .hero--cargo > .wrap > .hero__trust { display: none; }
+    .hero--cargo .hero__copy { gap: 18px; }
+    .hero--cargo h1 { font-size: clamp(39px, 9.4vw + 6px, 54px); }
+    .hero__kicker { font-size: 10px; letter-spacing: .1em; }
+    .hero__kicker span:last-child { display: none; }
+    .hero__facts { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .hero__facts dt { font-size: 22px; }
+    .hero__facts dd { font-size: 10px; letter-spacing: .08em; }
+    .hero__media { aspect-ratio: 4 / 3.4; }
+  }
+
+  /* App-frame section (#desk, sections-library.md app-frame recipe) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+
+  /* Keep sidebar nav chips below 26px button detection threshold */
+  #desk .ui-win__nav { height: 24px; }
+
+  /* Client motion video cinema frame (#operations, sections-library.md client-slots) */
+  #operations .ops-frame { --ratio: 56.25%; margin-top: var(--s-7); background: #14171a; }
+  #operations .ops-video { transform: scale(1.16); transform-origin: 0% 0%; object-fit: cover; }
+  @media (max-width: 639px) {
+    #operations .ops-frame { --ratio: 120%; }
+  }
+
+  /* Features 2x2 card group (#functions) */
+  #functions .panel { --p-h: 320px; }
+  #functions .dg { width: 100%; height: 100%; }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #functions { --h: 2; }
+    #functions .panel { --p-h: 240px; }
+  }
+  @media (max-width: 639px) {
+    #functions .panel { --p-h: 172px; }
+    #functions .card { padding: 20px 24px; }
+    #functions .stage { --fade-h: 20px; }
+  }
+
+  /* Workflow pinned-chapters phone/tablet height lock */
+  @media (max-width: 1023px) {
+    #workflow { min-height: 200svh; }
+  }
+  @media (max-width: 639px) {
+    #workflow { min-height: 200lvh; }
+    #workflow .mo-pc__visual > img { aspect-ratio: 1 / 1; max-height: none; }
+  }
+
+  /* Command tour split frame (#command) */
+  #command .frame--split { min-height: 540px; }
+  #command .stage > [id^="tab-screen-"] { position: absolute; inset: 0; }
+  @media (max-width: 639px) {
+    #command .frame--split { min-height: 340px; }
+    #command .ui-win__row:nth-child(n+6) { display: none; }
+  }
+
+  /* Demo terminal photo frame (#demo), FAQ rhythm (#questions), and phone xl close button height */
+  #questions .faq__item { padding-block: 22px; }
+  #demo .demo-frame { --ratio: 75%; }
+  .footer__legal-links { display: inline-flex; gap: 16px; margin-left: 16px; }
+  @media (max-width: 639px) {
+    #questions .faq__item { padding-block: 10px; }
+    #questions .faq__item p { line-height: 1.4; }
+    .footer--statement .btn--xl { min-height: 56px; }
+    .footer__legal-links { display: flex; margin-left: 0; margin-top: 8px; }
+  }
+</style>
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<!-- type: software
+     deal: palette paper-freight (warm off-white paper, navy ink, freight blue actions, one signal orange for the small labels), type host (Host Grotesk + JetBrains Mono), hero split, nav nav-centre, close close-type, footer footer-statement, rhythm editorial, buttons pill, mark ring, data-ground sky
+     moments: none (the page flows as an editorial long page) -->
+<!--app-html-->
+<script type="module" src="/src/main.tsx"></script>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/assets/layout/layout.js"></script>
+</body>
+</html>
