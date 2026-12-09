@@ -33,6 +33,7 @@ function ssrHtmlPlugin(): Plugin {
 export default defineConfig({
   plugins: [react(), ssrHtmlPlugin()],
   build: {
+    outDir: 'build',
     assetsDir: '_app',
     emptyOutDir: true,
   },

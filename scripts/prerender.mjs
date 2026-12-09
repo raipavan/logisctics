@@ -19,10 +19,10 @@ const ssrEntry = pathToFileURL(path.resolve(root, 'dist-ssr/entry-server.js')).h
 const { render } = await import(ssrEntry);
 const appHtml = render();
 
-const distHtmlPath = path.resolve(root, 'dist/index.html');
+const distHtmlPath = path.resolve(root, 'build/index.html');
 let html = fs.readFileSync(distHtmlPath, 'utf-8');
 html = html.replace('<!--app-html-->', appHtml);
 fs.writeFileSync(distHtmlPath, html, 'utf-8');
 
 fs.rmSync(path.resolve(root, 'dist-ssr'), { recursive: true, force: true });
-console.log('Prerendered dist/index.html successfully.');
+console.log('Prerendered build/index.html successfully.');
